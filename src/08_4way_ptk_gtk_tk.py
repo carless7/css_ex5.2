@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+from common import *
+
+res = derive_ptk_gtk_tk()
+print("Q10a - 4-way handshake keys")
+print("ANonce =", res["anonce"].hex())
+print("SNonce =", res["snonce"].hex())
+print("PTK =", res["ptk"].hex())
+print("PTK-KCK =", res["ptk_kck"].hex())
+print("PTK-KEK =", res["ptk_kek"].hex())
+print("TK =", res["tk"].hex())
+print("GTK =", res["gtk"].hex())
+print("M2_MIC_received =", res["rx_mic2"].hex())
+print("M2_MIC_calculated =", res["mic2"].hex())
+print("M2_MIC_ok =", res["rx_mic2"] == res["mic2"])
+print("M3_MIC_received =", res["rx_mic3"].hex())
+print("M3_MIC_calculated =", res["mic3"].hex())
+print("M3_MIC_ok =", res["rx_mic3"] == res["mic3"])
+print("M4_MIC_received =", res["rx_mic4"].hex())
+print("M4_MIC_calculated =", res["mic4"].hex())
+print("M4_MIC_ok =", res["rx_mic4"] == res["mic4"])
+print("unwrapped_key_data =", res["unwrapped_key_data"].hex())
